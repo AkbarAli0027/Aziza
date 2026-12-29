@@ -1,0 +1,51 @@
+$black:#090609;$burg:#1B0712;$wine:#390D20;$rose:#F5A3BD;$soft:#FFD6E5;$gold:#D8B477;$white:#FFF8FA;
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:$black;color:$white;overflow-x:clip;font:400 16px/1.5 Manrope,sans-serif}
+h1,h2,p,blockquote{font-family:'Cormorant Garamond',Georgia,serif;text-wrap:balance}
+.dust,.glow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.glow{background:radial-gradient(420px at var(--mx,50%) var(--my,30%),rgba($rose,.1),transparent)}
+section,.opening{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(72px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(72px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));gap:28px;overflow:hidden}
+.opening{background:radial-gradient(circle at 50% 40%,$wine,$burg 40%,$black 75%);p{font:italic 1.6rem 'Cormorant Garamond',serif;color:$soft}}
+.bigA{font:400 clamp(11rem,48vw,20rem)/1 'Cormorant Garamond',serif;background:linear-gradient(135deg,$gold,$soft,$rose,$gold) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba($rose,.45));animation:shine 7s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100%}}
+.btn{min-height:52px;padding:0 38px;border:1px solid $gold;border-radius:99px;background:rgba($wine,.6);color:$white;font:600 .95rem Manrope,sans-serif;cursor:pointer;transition:.4s;&:hover,&:active{box-shadow:0 0 34px rgba($rose,.55);transform:translateY(-2px)}}
+button:focus-visible,.card:focus-visible{outline:2px solid $gold;outline-offset:4px}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;i{position:absolute;top:-8%;width:18px;height:24px;border-radius:80% 0 75% 25%;background:linear-gradient(140deg,$rose,#8d1f48);opacity:.65;animation:fall linear infinite}}
+@keyframes fall{to{transform:translate3d(12vw,115svh,0) rotate3d(1,1,1,680deg)}}
+.burst{position:absolute;top:50%;left:50%;pointer-events:none;i{position:absolute;width:7px;height:7px;border-radius:50%;background:$rose;box-shadow:0 0 12px $rose;animation:boom 1.9s cubic-bezier(.15,.8,.3,1) forwards}i:nth-child(3n){background:$gold}}
+@keyframes boom{70%{opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
+.poem{background:linear-gradient($black,$burg 50%,$black);gap:0}
+.stanza{min-height:34svh;display:grid;align-content:center;width:100%;max-width:900px}
+.stanza:nth-child(odd){text-align:left}.stanza:nth-child(even){text-align:right}.stanza:nth-child(n+5){text-align:center}
+.line{font-size:clamp(2rem,7.5vw,4.2rem);line-height:1.2}
+.finale{font-style:italic;color:$soft;text-shadow:0 0 28px rgba($rose,.4)}
+.word{display:inline-block;white-space:nowrap;span{display:inline-block}}
+.hl{color:$gold;text-shadow:0 0 18px rgba($gold,.7)}
+.rose{width:110px;margin-top:60px;fill:none;stroke:$rose;stroke-width:1.6;filter:drop-shadow(0 0 8px $rose)}
+h2{font-weight:400;font-size:clamp(2.1rem,7vw,3.8rem);max-width:800px;line-height:1.15}
+.sub{font:italic 1.35rem 'Cormorant Garamond',serif;color:$soft;max-width:520px}
+.letters{gap:56px;perspective:1000px}
+.card{position:relative;width:100%;max-width:640px;min-height:400px;display:grid;place-content:center;padding:56px 28px;overflow:hidden;border-radius:6px;background:$burg;border:1px solid rgba($gold,.25);transition:box-shadow .5s,border-color .5s;box-shadow:0 30px 60px #0008;
+ &:hover,&:focus,&:active{border-color:$rose;box-shadow:0 20px 70px rgba($rose,.25)}
+ blockquote{position:relative;font-size:clamp(1.6rem,5.6vw,2.3rem);line-height:1.35}
+ .num{position:absolute;bottom:14px;right:20px;color:$gold;font:italic 1.2rem 'Cormorant Garamond',serif}}
+.deco{position:absolute;inset:0;pointer-events:none;i{position:absolute;font-style:normal;color:$rose;animation:float 4s ease-in-out infinite alternate}}
+@keyframes float{to{transform:translateY(-18px);opacity:.25}}
+.c1{border-radius:240px 240px 6px 6px;padding-top:100px;.deco i{left:8%!important;top:4%!important;font-size:18rem;opacity:.16;filter:drop-shadow(0 0 30px $rose)}}
+.c2 .deco i{opacity:.4}
+.c3{background:radial-gradient(at top,#1c1540,$black 75%);.deco i{color:$soft;font-size:.7rem;animation-duration:2s}}
+.c4{background:radial-gradient(circle at 20% 20%,rgba($rose,.5),transparent 50%),radial-gradient(circle at 85% 85%,rgba($gold,.3),transparent 45%),rgba(255,255,255,.06);backdrop-filter:blur(16px);border-radius:32px}
+.c5{background:linear-gradient(transparent 55%,#000),radial-gradient(ellipse at 50% 0,#6b4520,$black 70%);blockquote{color:#eccf9a;font-style:italic}}
+.c6 .deco i{width:16px;height:22px;border-radius:80% 0;background:$rose;opacity:.35}
+.c7{background:$white;color:$burg;text-align:left;blockquote{border-left:1px solid $burg;padding-left:22px}.num{color:$wine;font-size:6rem;top:0;bottom:auto}}
+.c8{border-radius:50%/18%;background:radial-gradient(ellipse 75% 32% at 50% 50%,rgba($rose,.45),rgba($wine,.6) 50%,$black 90%)}
+.c9{background:linear-gradient(150deg,$wine,$burg);border:4px double $gold}
+.c10{min-height:560px;background:radial-gradient(circle,$wine,$black);.deco i{left:50%!important;top:50%!important;translate:-50% -50%;font-size:min(27rem,100vw);opacity:.25;filter:drop-shadow(0 0 40px $rose);animation:beat 2.4s infinite}}
+@keyframes beat{15%{transform:scale(1.07)}}
+.heart{position:relative;width:220px;height:220px;background:none;border:0;cursor:pointer;color:$rose;transform-style:preserve-3d;animation:spin 5s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent;
+ svg{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--z)*7px));filter:brightness(calc(.4 + var(--z)*.13))}
+ &.s2{filter:drop-shadow(0 0 45px $rose)}}
+@keyframes spin{from{transform:perspective(700px) rotateY(-28deg) scale(1)}to{transform:perspective(700px) rotateY(28deg) scale(1.07)}}
+.answer{min-height:130px;p{font-size:clamp(1.9rem,7vw,3rem);color:$soft}}
+.final{background:radial-gradient(circle at 50% 25%,$wine,$burg 55%,$black);gap:56px;.bigA{animation:shine 7s infinite alternate}p:not(.bigA){position:relative;font-size:clamp(1.8rem,6.5vw,3rem);max-width:760px}.sign{font-style:italic;color:$gold;margin-top:12svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.petals,.burst{display:none}}
